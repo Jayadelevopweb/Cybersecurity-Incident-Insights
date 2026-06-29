@@ -1,0 +1,121 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+
+    width:700px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+
+    box-shadow:0px 0px 20px cyan;
+}
+
+h1{
+
+    color:white;
+    text-align:center;
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#cbd5e1;
+    margin-top:8px;
+    margin-bottom:20px;
+}
+
+.chat-box{
+
+    background:#111827;
+
+    height:350px;
+
+    overflow-y:auto;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    color:white;
+
+    margin-bottom:20px;
+}
+
+.bot-message{
+
+    background:#2563eb;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    margin-bottom:10px;
+}
+
+.user-message{
+
+    background:#16a34a;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    margin-bottom:10px;
+
+    text-align:right;
+}
+
+.input-area{
+
+    display:flex;
+
+    gap:10px;
+}
+
+input{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+}
+
+button{
+
+    background:#06b6d4;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+button:hover{
+
+    background:#0891b2;
+}
