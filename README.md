@@ -133,8 +133,6 @@ http://127.0.0.1:8000
 - 📊 Power BI Dashboard
 - 📈 Analytics Dashboard
 
-(Add screenshots here)
-
 ---
 
 ## 👨‍💻 Developed By
