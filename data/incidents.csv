@@ -1,0 +1,11 @@
+Incident_ID,Date,Attack_Type,Severity,Source_IP,Status,Description
+INC001,2026-07-01,Phishing,High,192.168.1.10,Resolved,Phishing email detected
+INC002,2026-07-01,Malware,Critical,10.0.0.15,Open,Ransomware infection
+INC003,2026-07-02,DDoS,High,172.16.5.20,Investigating,DDoS attack on web server
+INC004,2026-07-02,SQL Injection,Medium,203.0.113.5,Resolved,SQL injection blocked
+INC005,2026-07-03,Brute Force,High,198.51.100.25,Open,Multiple failed login attempts
+INC006,2026-07-03,XSS,Medium,203.0.113.20,Resolved,Cross-site scripting detected
+INC007,2026-07-04,Data Breach,Critical,192.168.2.50,Investigating,Sensitive data exposure
+INC008,2026-07-04,Trojan,High,10.10.10.12,Resolved,Trojan removed successfully
+INC009,2026-07-05,Insider Threat,Medium,192.168.5.15,Open,Unauthorized file access
+INC010,2026-07-05,Port Scan,Low,172.16.1.100,Resolved,Suspicious port scanning activity

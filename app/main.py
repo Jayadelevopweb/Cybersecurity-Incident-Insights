@@ -16,8 +16,8 @@ from fastapi import Request
 load_dotenv()
 
 app = FastAPI(
-    title="Cyber Security RAG API",
-    description="AI-powered Cyber Security Assistant using FastAPI",
+    title="Cybersecurity incident insights API",
+    description="AI-powered Cyber Security Incident analysis system",
     version="1.0.0"
 )
 app.mount("/static", StaticFiles(directory="static"), name="static")

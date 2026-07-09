@@ -1,41 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Security RAG Chatbot</title>
+
+    <title>CyberShield AI | Cybersecurity Incident Intelligence</title>
 
     <link rel="stylesheet" href="/static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
+<div class="background-animation"></div>
+
 <div class="container">
 
-    <h1>🛡 Cyber Security AI Assistant</h1>
-    <p class="subtitle">Ask anything about Cyber Security</p>
+    <!-- Header -->
 
-    <div class="chat-box" id="chat-box">
-        <div class="bot-message">
-            👋 Welcome! Ask me anything about Cyber Security.
-        </div>
+    <div class="header">
+
+        <div class="logo">🛡</div>
+
+        <h1>CyberShield AI</h1>
+
+        <p class="subtitle">
+            AI-Powered Cybersecurity Incident Intelligence Platform
+        </p>
+
     </div>
 
+    <!-- Chat Box -->
+
+    <div class="chat-box" id="chat-box">
+
+        <div class="bot-message">
+
+            <h3>👋 Welcome to CyberShield AI</h3>
+
+            <p>
+                Your intelligent cybersecurity incident analysis assistant.
+            </p>
+
+            <br>
+
+            <b>What I can analyze:</b>
+
+            <ul class="feature-list">
+
+                <li>🛡 Cybersecurity Incidents</li>
+
+                <li>🎣 Phishing Attacks</li>
+
+                <li>🦠 Malware Analysis</li>
+
+                <li>💉 SQL Injection</li>
+
+                <li>🌐 DDoS Attacks</li>
+
+                <li>⚡ Threat Intelligence</li>
+
+                <li>📄 Incident Summaries</li>
+
+            </ul>
+
+            <br>
+
+            <p>
+                🚀 Start by typing your cybersecurity question below.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Buttons -->
+
+    <div class="quick-questions">
+
+        <button onclick="setQuestion('Show all incidents')">
+            📋 All Incidents
+        </button>
+
+        <button onclick="setQuestion('Explain phishing attack')">
+            🎣 Phishing
+        </button>
+
+        <button onclick="setQuestion('Explain malware attack')">
+            🦠 Malware
+        </button>
+
+        <button onclick="setQuestion('Explain SQL Injection')">
+            💉 SQL Injection
+        </button>
+
+    </div>
+
+    <!-- Input -->
+
     <div class="input-area">
+
         <input
             type="text"
             id="question"
-            placeholder="Type your question..."
-        >
+            placeholder="Ask about incidents, malware, phishing, ransomware..."
+            autocomplete="off">
 
         <button onclick="askQuestion()">
-            Ask 🚀
+            🔍 Analyze Incident
         </button>
+
+    </div>
+
+    <!-- Analytics Dashboard -->
+
+<div class="dashboard-section">
+
+    <h2>📊 Incident Analytics Dashboard</h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Attack Types</h3>
+            <canvas id="attackChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Severity Level</h3>
+            <canvas id="severityChart"></canvas>
+        </div>
+
     </div>
 
 </div>
 
+    <!-- Footer -->
+
+    <div class="footer">
+
+        <span>⚡ Powered by FastAPI</span>
+
+        <span>🤖 AI + RAG</span>
+
+        <span>📊 Power BI</span>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("question").addEventListener("keypress", function(event){
+
+    if(event.key==="Enter"){
+
+        askQuestion();
+
+    }
+
+});
+
+function setQuestion(question){
+
+    document.getElementById("question").value=question;
+
+    askQuestion();
+
+}
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <script src="/static/script.js"></script>
 
 </body>
+
 </html>

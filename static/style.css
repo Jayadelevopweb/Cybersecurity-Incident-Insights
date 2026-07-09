@@ -1,121 +1,462 @@
+/* ==============================
+   CyberShield AI - Professional UI
+================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#0f172a;
+
     display:flex;
     justify-content:center;
-    align-items:center;
-    height:100vh;
+    align-items:flex-start;
+
+    min-height:100vh;
+
+    padding:30px;
+
+    font-family:'Poppins',sans-serif;
+
+    background:radial-gradient(circle at top,#1e3a8a 0%,#0f172a 40%,#020617 100%);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    position:relative;
 }
+
+/* Animated Background */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250%;
+    height:250%;
+
+    background:
+    linear-gradient(45deg,
+    transparent,
+    rgba(0,255,255,.08),
+    transparent);
+
+    animation:moveBackground 12s linear infinite;
+
+}
+
+@keyframes moveBackground{
+
+0%{
+
+transform:translate(-30%,-30%) rotate(0deg);
+
+}
+
+100%{
+
+transform:translate(-30%,-30%) rotate(360deg);
+
+}
+
+}
+
+/* ========================= */
 
 .container{
 
-    width:700px;
-    background:#1e293b;
-    padding:30px;
-    border-radius:15px;
+    position:relative;
 
-    box-shadow:0px 0px 20px cyan;
+    width:95%;
+    max-width:1400px;
+
+    min-height:90vh;
+    height:auto;
+
+    margin:30px auto;
+
+    background:rgba(15,23,42,0.88);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(0,255,255,0.25);
+
+    border-radius:25px;
+
+    box-shadow:0 0 30px rgba(0,255,255,0.25);
+
+    padding:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+    z-index:10;
+
+    overflow:visible;
 }
 
-h1{
+
+/* ========================= */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.header h1{
 
     color:white;
-    text-align:center;
+
+    font-size:40px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-shadow:
+
+    0 0 10px cyan,
+
+    0 0 25px cyan;
+
 }
 
 .subtitle{
 
-    text-align:center;
-    color:#cbd5e1;
     margin-top:8px;
-    margin-bottom:20px;
+
+    color:#94a3b8;
+
+    font-size:17px;
+
 }
+
+/* ========================= */
 
 .chat-box{
 
-    background:#111827;
-
-    height:350px;
+    flex:1;
 
     overflow-y:auto;
 
-    border-radius:10px;
+    background:#0b1120;
 
-    padding:15px;
+    border-radius:18px;
 
-    color:white;
+    border:1px solid #1d4ed8;
+
+    padding:20px;
 
     margin-bottom:20px;
+
+    scroll-behavior:smooth;
+
 }
 
-.bot-message{
+/* Scrollbar */
+
+.chat-box::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.chat-box::-webkit-scrollbar-thumb{
 
     background:#2563eb;
 
-    padding:10px;
+    border-radius:20px;
 
-    border-radius:10px;
+}
 
-    margin-bottom:10px;
+/* ========================= */
+
+.bot-message{
+
+    width:80%;
+
+    background:#1d4ed8;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:18px;
+
+    margin-bottom:15px;
+
+    line-height:1.7;
+
+    animation:fade .5s;
+
+    box-shadow:
+
+    0 0 15px rgba(37,99,235,.4);
+
 }
 
 .user-message{
 
-    background:#16a34a;
+    width:80%;
 
-    padding:10px;
+    margin-left:auto;
 
-    border-radius:10px;
+    background:#059669;
 
-    margin-bottom:10px;
+    color:white;
+
+    padding:15px;
+
+    border-radius:18px;
+
+    margin-bottom:15px;
 
     text-align:right;
+
+    animation:fade .5s;
+
 }
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+/* ========================= */
+/* INPUT AREA */
+/* ========================= */
 
 .input-area{
 
     display:flex;
 
-    gap:10px;
+    gap:15px;
+
+    align-items:center;
+
 }
 
-input{
+.input-area input{
 
     flex:1;
 
-    padding:14px;
+    padding:18px 20px;
 
     border:none;
 
-    border-radius:8px;
+    outline:none;
 
-    font-size:16px;
-}
+    border-radius:15px;
 
-button{
-
-    background:#06b6d4;
+    background:#111827;
 
     color:white;
 
+    font-size:16px;
+
+    border:2px solid transparent;
+
+    transition:.3s;
+
+}
+
+.input-area input::placeholder{
+
+    color:#94a3b8;
+
+}
+
+.input-area input:focus{
+
+    border:2px solid cyan;
+
+    box-shadow:0 0 18px cyan;
+
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.input-area button{
+
+    padding:18px 30px;
+
     border:none;
 
-    padding:14px 20px;
-
-    border-radius:8px;
+    border-radius:15px;
 
     cursor:pointer;
 
     font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+
+    transition:.35s;
+
 }
 
-button:hover{
+.input-area button:hover{
 
-    background:#0891b2;
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 0 25px cyan;
+
+}
+
+/* ========================= */
+/* QUICK ANIMATION */
+/* ========================= */
+
+.header{
+
+    animation:slideDown 1s;
+
+}
+
+@keyframes slideDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:900px){
+
+.container{
+
+width:95%;
+
+height:95vh;
+
+padding:20px;
+
+}
+
+.header h1{
+
+font-size:30px;
+
+}
+
+.bot-message,
+
+.user-message{
+
+width:100%;
+
+}
+
+.input-area{
+
+flex-direction:column;
+
+}
+
+.input-area input{
+
+width:100%;
+
+}
+
+.input-area button{
+
+width:100%;
+
+}
+
+}
+/* ================= Dashboard ================= */
+
+.dashboard-section{
+    margin-top:40px;
+    padding:25px;
+    background:#111827;
+    border-radius:18px;
+    box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+
+.dashboard-section h2{
+    color:#00e5ff;
+    text-align:center;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.chart-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.chart-card{
+    background:#1e293b;
+    border-radius:15px;
+    padding:20px;
+    border:1px solid rgba(0,255,255,0.2);
+    transition:.3s;
+}
+
+.chart-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px cyan;
+}
+
+.chart-card h3{
+    color:white;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+canvas{
+    width:100% !important;
+    height:300px !important;
 }
